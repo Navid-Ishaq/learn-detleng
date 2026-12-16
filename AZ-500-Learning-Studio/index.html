@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AZ-500 Learning Studio · DeTLeng</title>
+<style>
+:root{color-scheme:light;--ink:#172a38;--muted:#506471;--accent:#147070;--line:#d5e0dc;--paper:#f0f3ed;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,sans-serif}body.night{color-scheme:dark;--ink:#edf5ee;--muted:#bdcdc2;--accent:#a5e0cb;--line:#49615a;--paper:#172a25;--white:#233832}
+header{background:#102e2a;color:#fff;padding:42px max(24px,calc((100vw - 1200px)/2));background-image:radial-gradient(ellipse at 86% 20%,#2c6655,transparent 58%)}header p{max-width:640px;color:#d4ede0;margin:6px 0}.credit{letter-spacing:.11em;text-transform:uppercase;font-size:12px;color:#b5edcf}
+h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.04;letter-spacing:-.04em}h1{font-size:clamp(38px,7vw,72px);margin:14px 0}h2{font-size:clamp(29px,4vw,47px);margin:13px 0}h3{font-size:1.1em;color:var(--accent);line-height:1.35;margin:1.1em 0 .45em}
+main{max-width:1240px;margin:auto;padding:20px;display:grid;grid-template-columns:280px minmax(0,1fr);gap:20px}aside{align-self:start;position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto}.box,article{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:18px}article{padding:clamp(16px,4vw,43px);overflow-wrap:anywhere;min-height:450px}button,input,select{font:inherit;color:inherit;background:var(--white);border:1px solid var(--line);border-radius:9px;padding:7px 10px}button{cursor:pointer}button:hover,button[aria-current=true]{border-color:var(--accent);color:var(--accent)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #269987;outline-offset:3px}button:disabled{opacity:.5;cursor:default}select,input{width:100%;margin:4px 0 12px}.tools{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}.tools button:first-child{background:#1b6458;color:white;border-color:#1b6458}.small,#status{font-size:13px;color:var(--muted)}nav button{display:block;width:100%;text-align:left;margin:6px 0;font-size:14px}nav button[aria-current=true]{font-weight:750;background:var(--paper)}.para{margin-bottom:.72em}.table-wrap{overflow:auto;margin:14px 0}.table-wrap table{border-collapse:collapse;width:100%}td{border:1px solid var(--line);padding:10px;vertical-align:top}
+figure{margin:14px 0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px;transition:box-shadow .3s ease}figure:hover{box-shadow:0 0 20px #30a09850}img{display:block;max-width:100%;height:auto;margin:auto}figure .image{display:block;width:100%;background:transparent;border:0;padding:0;cursor:zoom-in}.enter{animation:appear .38s ease both}@keyframes appear{from{opacity:.5;transform:translateY(7px)}to{opacity:1;transform:none}}.spoken{background:#e4f6d4;color:#14251e;border-radius:4px}.seen{color:var(--accent);font-weight:bold}dialog{border:1px solid var(--line);border-radius:16px;background:var(--white);color:var(--ink);max-width:94vw}dialog::backdrop{background:#071d21b8}dialog img{max-width:86vw;max-height:74vh}dialog .tools{margin:0 0 12px}
+@media(max-width:750px){main{grid-template-columns:1fr;padding:12px}aside{position:static;max-height:310px}header{padding:26px 18px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}[hidden]{display:none!important}
+
+header{padding-top:32px;padding-bottom:34px}
+aside label{display:block;font-weight:750;margin:8px 0 0}
+#course{font-weight:750;border:1px solid var(--course,#147070);border-left:6px solid var(--course,#147070);box-shadow:0 3px 13px #122c4011;margin-bottom:4px;padding-block:11px}
+.course-meta{font-size:.84rem;color:var(--muted);margin:2px 0 16px}
+#search{padding-block:10px;background:var(--paper)}
+.section-label{display:flex;align-items:center;justify-content:space-between;font-size:.95rem}
+#results{font-size:.77rem;color:var(--muted)}
+nav button{line-height:1.45;border-color:transparent;border-bottom-color:var(--line);border-radius:8px}
+nav button[aria-current=true]{border-left:4px solid var(--course,#147070)}
+article{border-top:5px solid var(--course,#147070)}
+#text{max-width:79ch;margin:auto}
+#text h3{margin:1.5em 0 .65em;padding-bottom:5px;border-bottom:1px solid var(--line);font-size:clamp(18px,2.1vw,22px)}
+#text .mini-heading{border-bottom:0;font-size:1.07rem;margin:.9em 0 .5em}
+#text .concept,#text .note{padding:10px 14px;background:var(--paper);border-radius:8px;border-left:3px solid var(--course,#147070)}
+#text .note{border-left-color:#ac771b}
+#text .jumped{outline:2px solid var(--accent);outline-offset:3px}
+#text mark{background:#ffdf89;color:#172a38;border-radius:3px}
+.study-tools{margin:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:11px 0}
+.study-tools>button{margin:0 7px 4px 0}
+#studyPanel{padding:13px 15px;margin-top:8px;background:var(--paper);border-radius:10px}
+#studyPanel ul{padding-left:20px;margin:.4em 0}
+#studyPanel li{margin:.3em 0}
+#studyPanel li button{border:0;padding:2px 7px;text-decoration:underline;color:var(--accent);text-align:left}
+#studyPanel .answer{display:block;width:100%;margin:7px 0;text-align:left}
+#modern:not(:empty){border-left:3px solid #168a80;background:var(--paper);border-radius:8px;padding:10px 13px;margin:12px 0;font-size:.9rem}
+.archive-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.archive-tabs a{display:inline-block;padding:7px 14px;border:1px solid #83b3a5;border-radius:8px;color:#e9fff7;text-decoration:none;font-weight:650}.archive-tabs a[aria-current=page]{color:#102e2a;background:#c9f3dd;border-color:#c9f3dd}.archive-tabs a:focus-visible{outline:3px solid white;outline-offset:3px}</style>
+<header><div class="credit">DeTLeng · December 2024 study archive</div><h1>AZ-500 Learning Studio</h1><p>Seven complete courses from Muhammad Naveed Ishaque’s study archive, with the original text, screenshots and reference tables.</p><nav class="archive-tabs" hidden aria-label="Archive pages"><a href="index.html" aria-current="page">Learning Studio</a><a href="certificates.html" >Certificates</a></nav></header>
+<div id="reader"></div>
+<main><aside class="box"><label for="course">Course</label><select id="course" aria-describedby="courseMeta"></select><div id="courseMeta" class="course-meta"></div><div id="learning-progress"></div><label for="search">Search within this course</label><input id="search" type="search" placeholder="Search text or headings"><div class="section-label"><strong>Sections</strong><span id="results"></span></div><nav id="sections" aria-label="Course sections"></nav></aside><article><div class="small" id="context"></div><h2 id="title" tabindex="-1">Opening the archive…</h2><div class="tools"><button id="listen">Listen</button><button id="gallery">Play illustrations</button><button id="theme">Theme</button><button id="mark">Mark as read</button></div><div class="tools"><button id="prev">← Previous section</button><button id="next">Next section →</button></div><div id="status" role="status"></div><div id="modern"></div>
+<div class="study-tools" id="studyTools" hidden><button id="outline">Key points</button><button id="practice">Quick check</button><div id="studyPanel" hidden></div></div>
+<div id="text"></div><div class="tools"><button id="bottom">Next section →</button></div></article></main>
+<dialog id="modal"><div class="tools"><button id="close">Close</button><button id="backImage">Previous image</button><button id="nextImage">Next image</button><button id="auto">Pause slideshow</button><span id="imageCount" role="status"></span></div><img id="image" alt=""></dialog>
+<noscript><p>This studio needs JavaScript. Extract the full ZIP and open index.html from that folder.</p></noscript>
+<script src="../assets/playback-wake-lock.js"></script><script src="../assets/export-vendor.js"></script><script src="../assets/export.js"></script><script src="../assets/listening.js"></script><script src="../assets/learn-reader.js"></script>
+<script src="lessons.js"></script><script src="studio.js" onerror="document.getElementById('status').textContent='Extract the entire ZIP first, then open index.html beside studio.js, data and media.'"></script>
+<footer class="ld-footer"><div class="ld-wrap"><div><strong>Learn DeTLeng</strong><small>Developed by Muhammad Naveed Ishaque with the help of AI.</small></div><nav aria-label="DeTLeng ecosystem"><a href="https://www.detleng.com/">DeTLeng</a><a href="https://lfds.detleng.com/">LFDS</a><a href="https://network.detleng.com/">DeTLeng Network</a><a href="https://humanpotential.detleng.com/">Human Potential</a><a href="https://automation.detleng.com/#desk">Automation Desk ↗</a></nav></div></footer></html>

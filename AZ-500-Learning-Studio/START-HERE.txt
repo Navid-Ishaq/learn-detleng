@@ -1,0 +1,16 @@
+AZ-500 Learning Studio
+
+1. Extract the entire ZIP into one folder.
+2. Open index.html in Chrome, Edge, or Firefox.
+3. Pick a course. All the source material is already included.
+
+The same files can be served by a static web host. Keep index.html, studio.js,
+data and media together. The .json files are available for reuse. The matching
+.js payloads let the browser load the same data directly from an extracted
+folder without a local web server.
+
+This is a reflowed reading edition. Text, original image placements and
+substantive tables are carried across from the document bodies. Proven
+numbering-only columns are omitted. Word pagination and decorative styling
+are interpreted for the web. Browser voices and local reading progress
+depend on the browser.
