@@ -84,10 +84,20 @@ function render(){
  ui('prompt').replaceChildren();blocks(ui('prompt'),q.prompt);
  const caseContext=cs.querySelector('.content');
  const describe=root=>[...root.querySelectorAll('p,li,th,td,pre,figcaption')].map(n=>n.textContent).join('\n');
+ const describeRows=rows=>rows.map(row=>[
+  row.p, row.code, row.table?.map(cols=>cols.join(' | ')).join('\n')
+ ].filter(Boolean).join('\n')).filter(Boolean).join('\n\n');
  const choices=q.fields.map(f=>[f.label,...f.options.map((o,i)=>String.fromCharCode(65+i)+'. '+o)].join('\n'));
- const exhibit=cs.querySelector('img')||ui('prompt').querySelector('img');
- DetlengPrompt(ui('prompt'),mode==='practice'||attempt.submitted ?
-  [caseContext&&'Case context:\n'+describe(caseContext), 'Question '+q.n+':\n'+describe(ui('prompt')), ...choices, exhibit&&'This question includes an exhibit. Attach the exhibit image to your message.'].filter(Boolean).join('\n\n') : '');
+ const keys=q.fields.map(f=>[f.label,...f.correct.map(i=>String.fromCharCode(65+i)+'. '+f.options[i])].join('\n'));
+ const explanation=describeRows(q.solution);
+ const exhibit=cs.querySelector('img')||ui('prompt').querySelector('img')||q.solution.some(row=>row.images?.length);
+ DetlengPrompt(ui('prompt'),mode==='practice'||attempt.submitted ? [
+  caseContext&&'Case context:\n'+describe(caseContext),
+  'Question '+q.n+':\n'+describeRows(q.prompt), ...choices,
+  keys.length?'Source answer:\n'+keys.join('\n\n'):'Self-review: use the supplied source explanation or exhibit, where available.',
+  explanation&&'Source explanation:\n'+explanation,
+  exhibit&&'This item includes an exhibit. Attach the relevant question or solution image separately.'
+ ].filter(Boolean).join('\n\n') : '');
 
  const fields=ui('fields');fields.replaceChildren();
  if(q.fields.length){

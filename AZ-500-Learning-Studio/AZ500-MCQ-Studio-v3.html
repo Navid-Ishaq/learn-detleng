@@ -114,7 +114,12 @@ function render(){
  ui('title').textContent=set.title;
  ui('state').textContent=(submitted?questions().filter((_,i)=>right(i)).length+' / '+questions().length+' correct · ':'')+'Question '+(position+1)+' / '+questions().length+' · '+complete()+' completed'+(partial()?' · '+partial()+' partial':'');
  ui('prompt').textContent=q.prompt;
- DetlengPrompt(ui('prompt'), mode==='practice'||submitted ? [q.prompt, ...ordered[position].map((id,i)=>String.fromCharCode(65+i)+'. '+q.choices[id])].join('\n') : '');
+ DetlengPrompt(ui('prompt'), mode==='practice'||submitted ? [
+  'Question '+(position+1)+': '+q.prompt,
+  'Options:\n'+ordered[position].map((id,i)=>String.fromCharCode(65+i)+'. '+q.choices[id]).join('\n'),
+  'Source answer:\n'+q.correct.map(id=>String.fromCharCode(65+ordered[position].indexOf(id))+'. '+q.choices[id]).join('\n'),
+  q.explanation&&'Source explanation:\n'+q.explanation
+ ].filter(Boolean).join('\n\n') : '');
 
  const options=ui('options');options.replaceChildren();
  emit(options,'legend',q.correct.length>1?'Select '+q.correct.length+' answers.':'Choose one answer.');
